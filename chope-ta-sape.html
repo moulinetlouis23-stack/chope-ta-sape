@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chope Ta Sape</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;700;900&family=Space+Mono&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bleu:      #0f1b6e;
+      --bleu-mid:  #1a2fa0;
+      --bleu-clair:#2a47d4;
+      --rose:      #ff3fa4;
+      --rose-clair:#ff79c6;
+      --blanc:     #ffffff;
+      --creme:     #fff5fb;
+      --jaune:     #ffe74c;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bleu);
+      color: var(--blanc);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      background: var(--bleu);
+      border-bottom: 3px solid var(--rose);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.12em;
+      color: var(--blanc);
+    }
+    .nav-logo span { color: var(--rose); }
+    .nav-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,63,164,0.25) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(42,71,212,0.4) 0%, transparent 60%),
+        var(--bleu);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,63,164,0.1);
+      top: -80px; right: -120px;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,63,164,0.08);
+      bottom: 40px; left: -80px;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--rose);
+      color: var(--blanc);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 0.45rem 1.2rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.7s 0.1s both;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 13vw, 12rem);
+      line-height: 0.9;
+      letter-spacing: 0.03em;
+      animation: fadeUp 0.8s 0.3s both;
+    }
+    .line-white  { color: var(--blanc);  display: block; }
+    .line-rose   { color: var(--rose);   display: block; }
+    .line-yellow { color: var(--jaune);  display: block; }
+
+    .hero-sub {
+      margin-top: 2rem;
+      font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+      color: rgba(255,255,255,0.65);
+      max-width: 500px;
+      line-height: 1.7;
+      animation: fadeUp 0.8s 0.5s both;
+    }
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.8s 0.7s both;
+    }
+
+    .btn-rose {
+      display: inline-block;
+      background: var(--rose);
+      color: var(--blanc);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.03em;
+    }
+    .btn-rose:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(255,63,164,0.45);
+    }
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--blanc);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.25);
+      transition: border-color 0.2s, transform 0.2s;
+      letter-spacing: 0.03em;
+    }
+    .btn-outline:hover {
+      border-color: var(--blanc);
+      transform: translateY(-3px);
+    }
+
+    /* TICKER */
+    .ticker {
+      background: var(--rose);
+      padding: 0.75rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 3px solid var(--jaune);
+      border-bottom: 3px solid var(--jaune);
+    }
+    .ticker-track {
+      display: inline-flex;
+      animation: ticker 30s linear infinite;
+    }
+    .ticker-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.12em;
+      color: var(--blanc);
+      padding: 0 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+    .ticker-item::after {
+      content: '';
+      display: inline-block;
+      width: 6px; height: 6px;
+      background: var(--jaune);
+      border-radius: 50%;
+    }
+
+    /* SECTIONS */
+    .section { padding: 6rem 3rem; }
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      color: var(--rose-clair);
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: 0.03em;
+    }
+    .section-title .accent { color: var(--rose); }
+
+    /* MARQUES */
+    .brands-section {
+      background: var(--bleu-mid);
+      padding: 5rem 3rem;
+      text-align: center;
+    }
+    .brands-section .section-title { margin-bottom: 3.5rem; }
+    .brands-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+    .brand-pill {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.4rem;
+      border-radius: 100px;
+      border: 2px solid rgba(255,255,255,0.14);
+      color: rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.05);
+      transition: all 0.25s ease;
+      cursor: default;
+    }
+    .brand-pill:hover {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: var(--blanc);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255,63,164,0.35);
+    }
+    .brand-pill.luxury {
+      border-color: rgba(255,231,76,0.3);
+      color: var(--jaune);
+    }
+    .brand-pill.luxury:hover {
+      background: var(--jaune);
+      border-color: var(--jaune);
+      color: var(--bleu);
+    }
+
+    /* STEPS */
+    .steps-section { background: var(--bleu); }
+    .steps-section .section-title { margin-bottom: 3.5rem; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .step {
+      background: var(--bleu-mid);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(255,255,255,0.07);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .step:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4.5rem;
+      color: rgba(255,63,164,0.18);
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+    .step-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .step-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.6rem; }
+    .step-desc { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.65; }
+
+    /* CONTACT */
+    .contact-section {
+      background: var(--creme);
+      color: var(--bleu);
+      padding: 6rem 3rem;
+    }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .contact-section .section-label { color: var(--rose); }
+    .contact-section .section-title { color: var(--bleu); margin-bottom: 1.2rem; }
+    .contact-desc {
+      font-size: 0.97rem;
+      color: rgba(15,27,110,0.6);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+    .contact-mail-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--rose);
+      text-decoration: none;
+      transition: gap 0.2s;
+    }
+    .contact-mail-link:hover { gap: 1.1rem; }
+    .contact-mail-link::after { content: '→'; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1.1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: rgba(15,27,110,0.45);
+      text-transform: uppercase;
+    }
+    .form-input, .form-textarea, .form-select {
+      background: var(--blanc);
+      border: 2px solid rgba(15,27,110,0.1);
+      color: var(--bleu);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(15,27,110,0.3); }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 4px rgba(255,63,164,0.12);
+    }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .form-select option { background: white; color: var(--bleu); }
+    .btn-submit {
+      background: linear-gradient(135deg, var(--rose), #c0006b);
+      color: var(--blanc);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 1rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.03em;
+      margin-top: 0.4rem;
+    }
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 35px rgba(255,63,164,0.45);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--bleu);
+      border-top: 3px solid var(--rose);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.1em;
+      color: var(--blanc);
+    }
+    .footer-logo span { color: var(--rose); }
+    .footer-copy {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      background: var(--rose);
+      color: var(--blanc);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 1rem 1.8rem;
+      border-radius: 50px;
+      z-index: 5000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: 0 10px 30px rgba(255,63,164,0.4);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .section, .brands-section, .contact-section { padding: 4rem 1.5rem; }
+      .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { padding: 1.5rem; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">Chope Ta <span>Sape</span></div>
+    <span class="nav-tag">Paris — 2025</span>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">🔥 Streetwear · Luxe · Sur commande</div>
+    <h1 class="hero-title">
+      <span class="line-white">CHOPE</span>
+      <span class="line-rose">TA</span>
+      <span class="line-yellow">SAPE</span>
+    </h1>
+    <p class="hero-sub">
+      Tu cherches la pièce rare, le bon coloris, la taille introuvable ?
+      Dis-moi ce que tu veux — je te trouve.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-rose">Envoie ta demande 💌</a>
+      <a href="#comment" class="btn-outline">Comment ça marche</a>
+    </div>
+  </section>
+
+  <!-- TICKER MARQUES -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item">Louis Vuitton</span>
+      <span class="ticker-item">Gucci</span>
+      <span class="ticker-item">Balenciaga</span>
+      <span class="ticker-item">Dior</span>
+      <span class="ticker-item">Prada</span>
+      <span class="ticker-item">Versace</span>
+      <span class="ticker-item">Burberry</span>
+      <span class="ticker-item">Givenchy</span>
+      <span class="ticker-item">Nike</span>
+      <span class="ticker-item">Air Jordan</span>
+      <span class="ticker-item">Adidas</span>
+      <span class="ticker-item">Under Armour</span>
+      <span class="ticker-item">Supreme</span>
+      <span class="ticker-item">Off-White</span>
+      <span class="ticker-item">Stüssy</span>
+      <span class="ticker-item">Corteiz</span>
+      <span class="ticker-item">Essentials</span>
+      <span class="ticker-item">New Balance</span>
+      <span class="ticker-item">Carhartt WIP</span>
+      <span class="ticker-item">Stone Island</span>
+      <!-- REPEAT pour boucle infinie -->
+      <span class="ticker-item">Louis Vuitton</span>
+      <span class="ticker-item">Gucci</span>
+      <span class="ticker-item">Balenciaga</span>
+      <span class="ticker-item">Dior</span>
+      <span class="ticker-item">Prada</span>
+      <span class="ticker-item">Versace</span>
+      <span class="ticker-item">Burberry</span>
+      <span class="ticker-item">Givenchy</span>
+      <span class="ticker-item">Nike</span>
+      <span class="ticker-item">Air Jordan</span>
+      <span class="ticker-item">Adidas</span>
+      <span class="ticker-item">Under Armour</span>
+      <span class="ticker-item">Supreme</span>
+      <span class="ticker-item">Off-White</span>
+      <span class="ticker-item">Stüssy</span>
+      <span class="ticker-item">Corteiz</span>
+      <span class="ticker-item">Essentials</span>
+      <span class="ticker-item">New Balance</span>
+      <span class="ticker-item">Carhartt WIP</span>
+      <span class="ticker-item">Stone Island</span>
+    </div>
+  </div>
+
+  <!-- MARQUES GRID -->
+  <section class="brands-section">
+    <p class="section-label">Ce qu'on trouve</p>
+    <h2 class="section-title">Toutes les <span class="accent">marques</span></h2>
+    <div class="brands-grid">
+      <span class="brand-pill luxury">👑 Louis Vuitton</span>
+      <span class="brand-pill luxury">👑 Gucci</span>
+      <span class="brand-pill luxury">👑 Balenciaga</span>
+      <span class="brand-pill luxury">👑 Dior</span>
+      <span class="brand-pill luxury">👑 Prada</span>
+      <span class="brand-pill luxury">👑 Versace</span>
+      <span class="brand-pill luxury">👑 Burberry</span>
+      <span class="brand-pill luxury">👑 Givenchy</span>
+      <span class="brand-pill luxury">👑 Moncler</span>
+      <span class="brand-pill luxury">👑 Valentino</span>
+      <span class="brand-pill">Nike</span>
+      <span class="brand-pill">Air Jordan</span>
+      <span class="brand-pill">Adidas</span>
+      <span class="brand-pill">Under Armour</span>
+      <span class="brand-pill">Supreme</span>
+      <span class="brand-pill">Off-White</span>
+      <span class="brand-pill">Stüssy</span>
+      <span class="brand-pill">Corteiz</span>
+      <span class="brand-pill">Essentials</span>
+      <span class="brand-pill">New Balance</span>
+      <span class="brand-pill">Carhartt WIP</span>
+      <span class="brand-pill">Stone Island</span>
+      <span class="brand-pill">Palace</span>
+      <span class="brand-pill">A Bathing Ape</span>
+      <span class="brand-pill">Trapstar</span>
+      <span class="brand-pill">Aimé Leon Dore</span>
+      <span class="brand-pill">Kith</span>
+      <span class="brand-pill">Fear of God</span>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section steps-section" id="comment">
+    <p class="section-label">Comment ça marche</p>
+    <h2 class="section-title">Simple comme <span class="accent">bonjour</span></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">✍️</div>
+        <div class="step-title">Tu décris ta pièce</div>
+        <p class="step-desc">Marque, modèle, coloris, taille, budget — plus t'es précis, plus c'est rapide.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">🔍</div>
+        <div class="step-title">Je te trouve ça</div>
+        <p class="step-desc">Je cherche dans mon réseau et mes sources pour dénicher exactement ce que tu veux.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">✅</div>
+        <div class="step-title">On valide ensemble</div>
+        <p class="step-desc">Je t'envoie les options, tu choisis, on finalise. Pas de surprise.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-icon">🔥</div>
+        <div class="step-title">Tu chopes ta sape</div>
+        <p class="step-desc">La pièce atterrit chez toi. Mission accomplie.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <p class="section-label">Contact</p>
+        <h2 class="section-title">Envoie<br>ta <span class="accent">demande</span></h2>
+        <p class="contact-desc">
+          Remplis le formulaire ou envoie-moi directement un mail.
+          Je réponds vite, promis. 💬
+        </p>
+        <a class="contact-mail-link" href="mailto:moulinetlouis@gmail.com">
+          moulinetlouis@gmail.com
+        </a>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="name">Ton prénom</label>
+            <input class="form-input" type="text" id="name" placeholder="Ex : Kevin" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Ton email</label>
+            <input class="form-input" type="email" id="email" placeholder="ton@mail.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="categorie">Type de pièce</label>
+          <select class="form-select" id="categorie">
+            <option value="">— Sélectionne —</option>
+            <option>👟 Sneakers</option>
+            <option>👑 Pièce luxe</option>
+            <option>🧥 Veste / Manteau</option>
+            <option>👕 Haut (hoodie, tee...)</option>
+            <option>👖 Bas (pantalon, short...)</option>
+            <option>🧢 Accessoire (casquette, bag...)</option>
+            <option>🔥 Outfit complet</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="budget">Budget max</label>
+          <input class="form-input" type="text" id="budget" placeholder="Ex : 200€" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="demande">Ta demande</label>
+          <textarea class="form-textarea" id="demande" placeholder="Décris la pièce : marque, modèle, coloris, taille... Sois précis !" required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Envoyer ma demande 🚀</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Chope Ta <span>Sape</span></div>
+    <span class="footer-copy">© 2025 — Tous droits réservés</span>
+  </footer>
+
+  <div class="toast" id="toast">✅ Demande envoyée — je te réponds vite !</div>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const cat     = document.getElementById('categorie').value;
+      const budget  = document.getElementById('budget').value.trim();
+      const demande = document.getElementById('demande').value.trim();
+
+      const subject = encodeURIComponent(`[Chope ta sape] Demande de ${name}`);
+      const body    = encodeURIComponent(
+        `Prénom : ${name}\nEmail : ${email}\nType de pièce : ${cat || 'Non précisé'}\nBudget : ${budget || 'Non précisé'}\n\nDemande :\n${demande}`
+      );
+
+      window.location.href = `mailto:moulinetlouis@gmail.com?subject=${subject}&body=${body}`;
+
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    });
+  </script>
+</body>
+</html>
